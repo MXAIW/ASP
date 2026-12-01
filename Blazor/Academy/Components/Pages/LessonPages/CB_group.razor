@@ -34,7 +34,8 @@
     {
         Group = Context.Groups.Include(g => g.Direction)
                             .ThenInclude(d => d.DDR)
-                            .ThenInclude(ddr => ddr.Discipline)
+                                .ThenInclude(ddr => ddr.Discipline)
+                                    .ThenInclude(d => d.RequiredDisciplines)
                             .Where(g => g.group_id == this.group).First();
         GroupChanged.InvokeAsync(Group);
     }

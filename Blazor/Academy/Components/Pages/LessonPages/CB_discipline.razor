@@ -19,7 +19,7 @@
 			} *@
 			@foreach (DisciplinesDirectionsRelation ddr in this.ddr)
 			{
-				if (DisciplineAlreadyinSchedule(ddr.discipline))
+				if (DisciplineAlreadyinSchedule(ddr.discipline) || !AllRequirementsComplete(ddr.Discipline))
 					continue;
 				<option value="@ddr.discipline">@ddr.Discipline.discipline_name</option>
 			}
@@ -68,6 +68,15 @@
 			.Count();
 		int number_of_lessons = Context.Disciplines.Where(d => d.discipline_id == discipline).First().number_of_lessons;
 		return schedule_count == number_of_lessons;
+	}
+
+	bool AllRequirementsComplete(Discipline discipline)
+	{
+		foreach(DependentDisciplines rd in discipline.RequiredDisciplines)
+		{
+			if (!DisciplineAlreadyinSchedule(rd.discipline)) return false;
+		}
+		return true;
 	}
 
 	void SetDiscipline()

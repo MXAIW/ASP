@@ -32,7 +32,10 @@
     // }
     void SetGroup()
     {
-        Group = Context.Groups.Where(g => g.group_id == this.group).First();
+        Group = Context.Groups.Include(g => g.Direction)
+                            .ThenInclude(d => d.DDR)
+                            .ThenInclude(ddr => ddr.Discipline)
+                            .Where(g => g.group_id == this.group).First();
         GroupChanged.InvokeAsync(Group);
     }
 }

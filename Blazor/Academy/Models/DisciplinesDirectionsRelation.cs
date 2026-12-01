@@ -18,5 +18,6 @@ namespace Academy.Models
 		//Navigation properties:
 		public Direction Direction { get; set; }
 		public Discipline Discipline { get; set; }
+
 	}
 }

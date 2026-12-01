@@ -11,11 +11,17 @@
 		@if(Group != null)
 		{
 			<option value="-1">--- Выберите дисциплину ---</option>
-			@foreach (Discipline discipline in disciplines)
+			@* @foreach (Discipline discipline in disciplines)
 			{
-				if (DisciplineAlreadyinSchedule(discipline.discipline_id)) 
+				if (DisciplineAlreadyinSchedule(discipline.discipline_id))
 					continue;
 				<option value="@discipline.discipline_id">@discipline.discipline_name</option>
+			} *@
+			@foreach (DisciplinesDirectionsRelation ddr in this.ddr)
+			{
+				if (DisciplineAlreadyinSchedule(ddr.discipline))
+					continue;
+				<option value="@ddr.discipline">@ddr.Discipline.discipline_name</option>
 			}
 		}
 		else
@@ -39,11 +45,20 @@
 	[Parameter]
 	public AcademyContext Context { get; set; }
 	List<Discipline> disciplines;
+	List<DisciplinesDirectionsRelation> ddr;
 	int discipline = -1;
 
 	protected override void OnInitialized()
 	{
 		disciplines = Context.Disciplines.ToList();
+		// ddr = Group.Direction.DDR.ToList();
+	}
+	protected override void OnParametersSet()
+	{
+		if (discipline < 0)
+			discipline = Group != null ? -1 : -2;
+		if (Group != null && Group.Direction != null && Group.Direction.DDR != null)
+			ddr = Group.Direction.DDR.ToList();
 	}
 
 	bool DisciplineAlreadyinSchedule(int discipline)
@@ -53,12 +68,6 @@
 			.Count();
 		int number_of_lessons = Context.Disciplines.Where(d => d.discipline_id == discipline).First().number_of_lessons;
 		return schedule_count == number_of_lessons;
-	}
-
-	protected override void OnParametersSet()
-	{
-		if (discipline < 0)
-			discipline = Group != null ? -1 : -2;
 	}
 
 	void SetDiscipline()

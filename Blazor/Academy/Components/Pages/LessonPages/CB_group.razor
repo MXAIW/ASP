@@ -22,6 +22,12 @@
     public Group Group { get; set; }
     [Parameter]
     public EventCallback<Group> GroupChanged { get; set; }
+
+    [Parameter]
+    public Lesson Lesson { get; set; }
+    [Parameter]
+    public EventCallback<Lesson> LessonChanged { get; set; }
+
     [Parameter]
     public AcademyContext Context { get; set; }
     int group = -1;
@@ -37,6 +43,11 @@
                                 .ThenInclude(ddr => ddr.Discipline)
                                     .ThenInclude(d => d.RequiredDisciplines)
                             .Where(g => g.group_id == this.group).First();
+        Lesson.time = Group.start_time != null ? Group.start_time.Value : new TimeOnly(0);
+        Lesson.date = Context.Schedule.Where(l => l.group == Group.group_id).Count() == 0
+                                ? Group.start_date.Value 
+                                : Context.Schedule.Where(l => l.group == Group.group_id)
+                                .Max(l => l.date);
         GroupChanged.InvokeAsync(Group);
     }
 }

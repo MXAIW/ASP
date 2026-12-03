@@ -7,16 +7,17 @@
 
 <PageTitle>Create</PageTitle>
 
-<h1>Create</h1>
+@* <h1>Create</h1>
 
-<h2>Lesson</h2>
+<h2>Lesson</h2> *@
+<h1>Выставление расписания</h1>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <EditForm method="post" Model="Lesson" OnValidSubmit="AddLesson" FormName="create" Enhance>
             <DataAnnotationsValidator />
 			<ValidationSummary class="text-danger" role="alert" />
-			<CB_group @bind-Group="Group" Context="this.context" />
+			<CB_group @bind-Group="Group" @bind-Lesson="Lesson" Context="this.context" />
             <CB_discipline @bind-Discipline="Discipline" Group="Group" Context="this.context" />
             <CB_teacher @bind-Teacher="Teacher" Discipline="Discipline" Context="this.context" />
             <div class="mb-3">
@@ -28,7 +29,7 @@
             <div class="mb-3">
                 <span class="text-danger">*</span>
                 <label for="time" class="form-label">time:</label> 
-                <InputDate id="time" @bind-Value="Lesson.time" class="form-control" aria-required="true"/> 
+                <InputDate Type="InputDateType.Time" id="time" @bind-Value="Lesson.time" class="form-control" aria-required="true"/> 
                 <ValidationMessage For="() => Lesson.time" class="text-danger" /> 
             </div>        
             <div class="mb-3">
@@ -69,7 +70,8 @@
     private async Task AddLesson()
     {
         using var context = DbFactory.CreateDbContext();
-        context.Schedule.Add(Lesson);
+        //context.Schedule.Add(Lesson);
+
         await context.SaveChangesAsync();
         NavigationManager.NavigateTo("/lessons");
     }

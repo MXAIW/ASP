@@ -42,14 +42,26 @@
             <PropertyColumn Property="s => s.full_name" />
             <PropertyColumn Property="s => s.age" />
         </QuickGrid>
-        <div>
+
+        <hr />
+
+        <QuickGrid Items="schedule.AsQueryable()" Class="table">
+            <PropertyColumn Property="l => l.Discipline.discipline_name" />
+            <PropertyColumn Property="l => l.Teacher.full_name" />
+            <PropertyColumn Property="l => l.date" />
+            <PropertyColumn Property="l => l.time" />
+            <PropertyColumn Property="l => l.spent" />
+        </QuickGrid>
+
+        @* <div>
             <a href="@($"/groups")">Back to List</a>
-        </div>
+        </div> *@
     }
 </div>
 
 @code {
     private Group? group;
+    List<Lesson>? schedule;
 
     [SupplyParameterFromQuery]
     private int group_id { get; set; }
@@ -57,7 +69,13 @@
     protected override async Task OnInitializedAsync()
     {
         using var context = DbFactory.CreateDbContext();
-        group = await context.Groups.Include(g => g.Direction).Include(g => g.Students).FirstOrDefaultAsync(m => m.group_id == group_id);
+        group = await context.Groups.Include(g => g.Direction)
+                                    .Include(g => g.Students)
+                                    .FirstOrDefaultAsync(m => m.group_id == group_id);
+        schedule = context.Schedule.Where(l => l.group == this.group.group_id)
+                                    .Include(l => l.Discipline)
+                                    .Include(l => l.Teacher)
+                                    .ToList();
 
         if (group is null)
         {

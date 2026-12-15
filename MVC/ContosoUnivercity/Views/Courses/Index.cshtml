@@ -1,4 +1,4 @@
-@model IEnumerable<ContosoUnivercity.Models.Course>
+@model IEnumerable<ContosoUniversity.Models.Course>
 
 @{
     ViewData["Title"] = "Courses";
@@ -13,13 +13,13 @@
     <thead>
         <tr>
             <th>
+                @Html.DisplayNameFor(model => model.CourseID)
+            </th>
+            <th>
                 @Html.DisplayNameFor(model => model.Title)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Credits)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Enrollments)
             </th>
             <th></th>
         </tr>
@@ -28,13 +28,13 @@
 @foreach (var item in Model) {
         <tr>
             <td>
+                @Html.DisplayFor(model => item.CourseID)
+            </td>
+            <td>
                 @Html.DisplayFor(model => item.Title)
             </td>
             <td>
                 @Html.DisplayFor(model => item.Credits)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Enrollments)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.CourseID">Edit</a> |

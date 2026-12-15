@@ -1,8 +1,8 @@
 using System.Diagnostics;
-using ContosoUnivercity.Models;
+using ContosoUniversity.Models;
 using Microsoft.AspNetCore.Mvc;
 
-namespace ContosoUnivercity.Controllers
+namespace ContosoUniversity.Controllers
 {
     public class HomeController : Controller
     {

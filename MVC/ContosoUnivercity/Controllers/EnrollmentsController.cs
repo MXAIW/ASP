@@ -1,13 +1,13 @@
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using ContosoUnivercity.Models;
+using ContosoUniversity.Models;
 
 public class EnrollmentsController : Controller
 {
-    private readonly ContosoUnivercityContext _context;
+    private readonly ContosoUniversityContext _context;
 
-    public EnrollmentsController(ContosoUnivercityContext context)
+    public EnrollmentsController(ContosoUniversityContext context)
     {
         _context = context;
     }
@@ -15,7 +15,7 @@ public class EnrollmentsController : Controller
     // GET: ENROLLMENTS
     public async Task<IActionResult> Index()    
     {
-        return View(await _context.Enrollment.ToListAsync());
+        return View(await _context.Enrollments.ToListAsync());
     }
 
     // GET: ENROLLMENTS/Details/5
@@ -26,7 +26,7 @@ public class EnrollmentsController : Controller
             return NotFound();
         }
 
-        var enrollment = await _context.Enrollment
+        var enrollment = await _context.Enrollments
             .FirstOrDefaultAsync(m => m.EnrollmentID == enrollmentid);
         if (enrollment == null)
         {
@@ -66,7 +66,7 @@ public class EnrollmentsController : Controller
             return NotFound();
         }
 
-        var enrollment = await _context.Enrollment.FindAsync(enrollmentid);
+        var enrollment = await _context.Enrollments.FindAsync(enrollmentid);
         if (enrollment == null)
         {
             return NotFound();
@@ -117,7 +117,7 @@ public class EnrollmentsController : Controller
             return NotFound();
         }
 
-        var enrollment = await _context.Enrollment
+        var enrollment = await _context.Enrollments
             .FirstOrDefaultAsync(m => m.EnrollmentID == enrollmentid);
         if (enrollment == null)
         {
@@ -132,10 +132,10 @@ public class EnrollmentsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? enrollmentid)
     {
-        var enrollment = await _context.Enrollment.FindAsync(enrollmentid);
+        var enrollment = await _context.Enrollments.FindAsync(enrollmentid);
         if (enrollment != null)
         {
-            _context.Enrollment.Remove(enrollment);
+            _context.Enrollments.Remove(enrollment);
         }
 
         await _context.SaveChangesAsync();
@@ -144,6 +144,6 @@ public class EnrollmentsController : Controller
 
     private bool EnrollmentExists(int? enrollmentid)
     {
-        return _context.Enrollment.Any(e => e.EnrollmentID == enrollmentid);
+        return _context.Enrollments.Any(e => e.EnrollmentID == enrollmentid);
     }
 }

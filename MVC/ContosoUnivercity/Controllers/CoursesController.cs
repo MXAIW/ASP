@@ -1,13 +1,13 @@
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using ContosoUnivercity.Models;
+using ContosoUniversity.Models;
 
 public class CoursesController : Controller
 {
-    private readonly ContosoUnivercityContext _context;
+    private readonly ContosoUniversityContext _context;
 
-    public CoursesController(ContosoUnivercityContext context)
+    public CoursesController(ContosoUniversityContext context)
     {
         _context = context;
     }
@@ -15,7 +15,7 @@ public class CoursesController : Controller
     // GET: COURSES
     public async Task<IActionResult> Index()    
     {
-        return View(await _context.Course.ToListAsync());
+        return View(await _context.Courses.ToListAsync());
     }
 
     // GET: COURSES/Details/5
@@ -26,7 +26,7 @@ public class CoursesController : Controller
             return NotFound();
         }
 
-        var course = await _context.Course
+        var course = await _context.Courses
             .FirstOrDefaultAsync(m => m.CourseID == courseid);
         if (course == null)
         {
@@ -66,7 +66,7 @@ public class CoursesController : Controller
             return NotFound();
         }
 
-        var course = await _context.Course.FindAsync(courseid);
+        var course = await _context.Courses.FindAsync(courseid);
         if (course == null)
         {
             return NotFound();
@@ -117,7 +117,7 @@ public class CoursesController : Controller
             return NotFound();
         }
 
-        var course = await _context.Course
+        var course = await _context.Courses
             .FirstOrDefaultAsync(m => m.CourseID == courseid);
         if (course == null)
         {
@@ -132,10 +132,10 @@ public class CoursesController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? courseid)
     {
-        var course = await _context.Course.FindAsync(courseid);
+        var course = await _context.Courses.FindAsync(courseid);
         if (course != null)
         {
-            _context.Course.Remove(course);
+            _context.Courses.Remove(course);
         }
 
         await _context.SaveChangesAsync();
@@ -144,6 +144,6 @@ public class CoursesController : Controller
 
     private bool CourseExists(int? courseid)
     {
-        return _context.Course.Any(e => e.CourseID == courseid);
+        return _context.Courses.Any(e => e.CourseID == courseid);
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace ContosoUnivercity.Models
+﻿namespace ContosoUniversity.Models
 {
 	public class Student
 	{

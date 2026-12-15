@@ -1,4 +1,8 @@
+using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("ContosoUnivercityContext") ?? throw new InvalidOperationException("Connection string 'ContosoUnivercityContext' not found.");
+
+builder.Services.AddDbContext<ContosoUnivercityContext>(options => options.UseSqlServer(connectionString));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

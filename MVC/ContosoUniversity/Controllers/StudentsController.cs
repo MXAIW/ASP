@@ -13,10 +13,23 @@ public class StudentsController : Controller
     }
 
     // GET: STUDENTS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index(string sortOrder)    
     {
-        return View(await _context.Students.ToListAsync());
-    }
+        ViewData["NameSortParam"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : "";
+        ViewData["DateSortParam"] = sortOrder == "date_asc" ? "date_desc" : "date_asc";
+        IQueryable<Student> students = from student in _context.Students select student;
+
+        switch (sortOrder)
+        {
+            default:            students = students.OrderBy(s => s.lastName);               break;
+            case "name_desc":   students = students.OrderByDescending(s  => s.lastName);    break;
+            case "date_asc":    students = students.OrderBy(s => s.EnrollmentDate);         break;
+            case "date_desc":   students = students.OrderByDescending(s => s.EnrollmentDate); break;
+        }
+
+        return View(await students.AsNoTracking().ToListAsync());
+        //return View(await _context.Students.ToListAsync());
+	}
 
     // GET: STUDENTS/Details/5
     public async Task<IActionResult> Details(int? id)

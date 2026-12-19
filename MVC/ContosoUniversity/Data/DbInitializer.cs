@@ -1,7 +1,7 @@
-﻿#define DB_INIT_1
-#if DB_INIT_1
+﻿#define DB_INIT_2
 using ContosoUniversity.Data;
 using ContosoUniversity.Models;
+#if DB_INIT_1
 
 namespace ContosoUniversity.Data
 {
@@ -75,6 +75,7 @@ namespace ContosoUniversity.Data
 	{
 		public static void Initialize(ContosoUniversityContext context)
 		{
+			context.Database.EnsureCreated();
 			// Look for any students.
 			if (context.Students.Any())
 			{
@@ -83,57 +84,57 @@ namespace ContosoUniversity.Data
 
 			var alexander = new Student
 			{
-				FirstName = "Carson",
-				LastName = "Alexander",
+				firstName = "Carson",
+				lastName = "Alexander",
 				EnrollmentDate = DateTime.Parse("2016-09-01")
 			};
 
 			var alonso = new Student
 			{
-				FirstName = "Meredith",
-				LastName = "Alonso",
+				firstName = "Meredith",
+				lastName = "Alonso",
 				EnrollmentDate = DateTime.Parse("2018-09-01")
 			};
 
 			var anand = new Student
 			{
-				FirstName = "Arturo",
-				LastName = "Anand",
+				firstName = "Arturo",
+				lastName = "Anand",
 				EnrollmentDate = DateTime.Parse("2019-09-01")
 			};
 
 			var barzdukas = new Student
 			{
-				FirstName = "Gytis",
-				LastName = "Barzdukas",
+				firstName = "Gytis",
+				lastName = "Barzdukas",
 				EnrollmentDate = DateTime.Parse("2018-09-01")
 			};
 
 			var li = new Student
 			{
-				FirstName = "Yan",
-				LastName = "Li",
+				firstName = "Yan",
+				lastName = "Li",
 				EnrollmentDate = DateTime.Parse("2018-09-01")
 			};
 
 			var justice = new Student
 			{
-				FirstName = "Peggy",
-				LastName = "Justice",
+				firstName = "Peggy",
+				lastName = "Justice",
 				EnrollmentDate = DateTime.Parse("2017-09-01")
 			};
 
 			var norman = new Student
 			{
-				FirstName = "Laura",
-				LastName = "Norman",
+				firstName = "Laura",
+				lastName = "Norman",
 				EnrollmentDate = DateTime.Parse("2019-09-01")
 			};
 
 			var olivetto = new Student
 			{
-				FirstName = "Nino",
-				LastName = "Olivetto",
+				firstName = "Nino",
+				lastName = "Olivetto",
 				EnrollmentDate = DateTime.Parse("2011-09-01")
 			};
 
@@ -153,36 +154,36 @@ namespace ContosoUniversity.Data
 
 			var abercrombie = new Instructor
 			{
-				FirstName = "Kim",
-				LastName = "Abercrombie",
+				firstName = "Kim",
+				lastName = "Abercrombie",
 				HireDate = DateTime.Parse("1995-03-11")
 			};
 
 			var fakhouri = new Instructor
 			{
-				FirstName = "Fadi",
-				LastName = "Fakhouri",
+				firstName = "Fadi",
+				lastName = "Fakhouri",
 				HireDate = DateTime.Parse("2002-07-06")
 			};
 
 			var harui = new Instructor
 			{
-				FirstName = "Roger",
-				LastName = "Harui",
+				firstName = "Roger",
+				lastName = "Harui",
 				HireDate = DateTime.Parse("1998-07-01")
 			};
 
 			var kapoor = new Instructor
 			{
-				FirstName = "Candace",
-				LastName = "Kapoor",
+				firstName = "Candace",
+				lastName = "Kapoor",
 				HireDate = DateTime.Parse("2001-01-15")
 			};
 
 			var zheng = new Instructor
 			{
-				FirstName = "Roger",
-				LastName = "Zheng",
+				firstName = "Roger",
+				lastName = "Zheng",
 				HireDate = DateTime.Parse("2004-02-12")
 			};
 
